@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS boutique
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE boutique;
+
+CREATE TABLE IF NOT EXISTS produits (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(120) NOT NULL,
+    description TEXT NOT NULL,
+    prix DECIMAL(10,2) NOT NULL,
+    image VARCHAR(255) NOT NULL,
+    categorie VARCHAR(40) NOT NULL,
+    stock INT NOT NULL DEFAULT 20
+);
+
+CREATE TABLE IF NOT EXISTS utilisateurs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(120) NOT NULL,
+    email VARCHAR(160) NOT NULL UNIQUE,
+    mot_de_passe VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'client'
+);
+
+CREATE TABLE IF NOT EXISTS ventes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    date_vente DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    client VARCHAR(160) NOT NULL,
+    source VARCHAR(20) NOT NULL,
+    paiement VARCHAR(30) NOT NULL,
+    total DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS vente_lignes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    vente_id INT NOT NULL,
+    produit_id INT NOT NULL,
+    nom VARCHAR(120) NOT NULL,
+    quantite INT NOT NULL,
+    prix DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (vente_id) REFERENCES ventes(id) ON DELETE CASCADE
+);
